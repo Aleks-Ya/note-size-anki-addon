@@ -19,8 +19,9 @@ def test_initialize_caches_no_file(cache_initializer: CacheInitializer, cache_ma
     assert cache_manager.get_cache_size() == 0
     assert not cache_manager.get_caches_initialized()
     cache_initializer.warmup_caches()
-    wait_until(lambda: not cache_manager.get_caches_initialized())
-    wait_until(lambda: cache_manager.get_cache_size() == 0)
+    wait_until(lambda: cache_manager.get_caches_initialized())
+    assert cache_manager.get_caches_initialized()
+    assert cache_manager.get_cache_size() == 0
 
 
 def test_initialize_caches_from_file(cache_initializer: CacheInitializer, td: Data, cache_manager: CacheManager,
